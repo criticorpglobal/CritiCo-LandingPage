@@ -1,10 +1,9 @@
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "preact/hooks";
 
 type Shot = { src: string; alt: string; label: string };
 
-type Project = {
+export type Project = {
   name: string;
   kind: string;
   url?: string;
@@ -17,7 +16,7 @@ type Project = {
 
 const shot = (name: string, alt: string, label: string): Shot => ({ src: `/assets/projects/${name}`, alt, label });
 
-const projects: Project[] = [
+export const projects: Project[] = [
   {
     name: "Prime Apostille",
     kind: "WordPress migration + ordering platform",
@@ -99,7 +98,7 @@ const projects: Project[] = [
   },
 ];
 
-const Gallery = ({ p }: { p: Project }) => {
+const Gallery = ({ p, sizer = false }: { p: Project; sizer?: boolean }) => {
   const [active, setActive] = useState(0);
   const current = p.shots[active];
   return (
@@ -117,7 +116,7 @@ const Gallery = ({ p }: { p: Project }) => {
           </div>
         </div>
         <div className="relative aspect-[16/10] bg-[#f1f3f7]">
-          {p.shots.map((s, i) => (
+          {!sizer && p.shots.map((s, i) => (
             <img
               key={s.src}
               src={`${s.src}-1200.webp`}
@@ -146,7 +145,7 @@ const Gallery = ({ p }: { p: Project }) => {
             className={`group min-w-0 text-left rounded-[10px] border bg-white p-1 transition-all ${i === active ? "border-accent shadow-[0_0_0_3px_#e8f1fb]" : "border-line hover:border-[#c7d7ec]"}`}
           >
             <span className="block aspect-[16/10] rounded-[7px] overflow-hidden bg-[#f1f3f7]">
-              <img src={`${s.src}-640.webp`} width="640" height="400" loading="lazy" alt="" className="w-full h-full object-cover object-top" />
+              {!sizer && <img src={`${s.src}-640.webp`} width="640" height="400" loading="lazy" alt="" className="w-full h-full object-cover object-top" />}
             </span>
             <span className={`block truncate px-0.5 sm:px-1 pt-1.5 pb-0.5 font-mono text-[9px] sm:text-[10px] tracking-[0.02em] sm:tracking-[0.08em] uppercase ${i === active ? "text-accent" : "text-muted group-hover:text-ink"}`}>
               {s.label}
@@ -160,84 +159,45 @@ const Gallery = ({ p }: { p: Project }) => {
   );
 };
 
-export const Projects = () => (
-  <section className="py-16 bg-paper relative">
-    <div id="projects" className="absolute -top-24"></div>
-    <div className="container max-w-[1260px] mx-auto px-6">
+export const ProjectCard = ({ p, index, total, sizer = false }: { p: Project; index: number; total: number; sizer?: boolean }) => (
+  <article className="frame h-full">
+    <div className="frame-inner h-full grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-6 lg:gap-10 p-4 sm:p-6 lg:p-8 content-start lg:content-center items-start lg:items-center">
+      <Gallery p={p} sizer={sizer} />
 
-      {/* Header */}
-      <motion.div
-        className="space-y-3 mb-10 px-4"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className="flex items-center gap-3">
-          <div className="pre-title-line"></div>
-          <div className="font-mono text-[10px] tracking-[0.3em] text-muted uppercase">PROJECTS</div>
+      <div className="flex flex-col gap-5">
+        <div className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase">
+          {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")} — {p.kind}
         </div>
-        <h2 className="text-4xl lg:text-[54px] font-medium tracking-tight heading-ink leading-[1.1] pb-1">
-          Recent Work
-        </h2>
-        <p className="text-muted text-[16px] lg:text-[17px] leading-[1.6] max-w-2xl">
-          Live products we have designed and built for real businesses.
-        </p>
-      </motion.div>
-
-      <div className="flex flex-col gap-10 px-4">
-        {projects.map((p, idx) => (
-          <motion.article
-            key={p.name}
-            className="frame"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        <h3 className="text-2xl lg:text-[38px] font-medium text-ink leading-[1.2] tracking-tight">{p.name}</h3>
+        <p className="text-muted text-[16px] leading-[1.6]">{p.desc}</p>
+        <ul className="flex flex-col gap-2">
+          {p.features.map((f) => (
+            <li key={f} className="flex gap-3 text-[15px] text-ink-2 leading-[1.5]">
+              <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
+              {f}
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap gap-2">
+          {p.tags.map((t) => (
+            <span key={t} className="px-4 py-2 rounded-full border border-[#cfe0f3] bg-accent-soft text-accent text-[10px] font-mono tracking-[0.08em]">
+              {t}
+            </span>
+          ))}
+        </div>
+        {p.url && (
+          <a
+            href={p.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={sizer ? -1 : undefined}
+            className="self-start inline-flex items-center gap-2 min-h-11 px-5 rounded-full border border-line bg-white text-[14px] font-medium text-ink transition-all hover:border-[#c7d7ec] hover:text-accent hover:-translate-y-0.5"
           >
-            <div className="frame-inner grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-6 lg:gap-10 p-4 sm:p-6 lg:p-8 items-center">
-              <div className={idx % 2 === 1 ? "lg:order-2" : ""}>
-                <Gallery p={p} />
-              </div>
-
-              <div className="flex flex-col gap-5">
-                <div className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase">
-                  {String(idx + 1).padStart(2, "0")} — {p.kind}
-                </div>
-                <h3 className="text-2xl lg:text-[38px] font-medium text-ink leading-[1.2] tracking-tight">{p.name}</h3>
-                <p className="text-muted text-[16px] leading-[1.6]">{p.desc}</p>
-                <ul className="flex flex-col gap-2">
-                  {p.features.map((f) => (
-                    <li key={f} className="flex gap-3 text-[15px] text-ink-2 leading-[1.5]">
-                      <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-2">
-                  {p.tags.map((t) => (
-                    <span key={t} className="px-4 py-2 rounded-full border border-[#cfe0f3] bg-accent-soft text-accent text-[10px] font-mono tracking-[0.08em]">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                {p.url && (
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="self-start inline-flex items-center gap-2 min-h-11 px-5 rounded-full border border-line bg-white text-[14px] font-medium text-ink transition-all hover:border-[#c7d7ec] hover:text-accent hover:-translate-y-0.5"
-                  >
-                    Visit {p.host}
-                    <ArrowUpRight size={15} strokeWidth={1.75} />
-                  </a>
-                )}
-              </div>
-            </div>
-          </motion.article>
-        ))}
+            Visit {p.host}
+            <ArrowUpRight size={15} strokeWidth={1.75} />
+          </a>
+        )}
       </div>
-
     </div>
-  </section>
+  </article>
 );
