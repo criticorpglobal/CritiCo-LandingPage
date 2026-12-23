@@ -14,7 +14,7 @@ export const Navbar = () => {
 
   // Highlight active nav link based on scroll position
   useEffect(() => {
-    const sections = ["service", "why-choose", "process", "tech", "case", "projects", "faq"];
+    const sections = ["service", "why-choose", "process", "tech", "case", "faq"];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -36,7 +36,6 @@ export const Navbar = () => {
     { name: "Process", href: "#process", id: "process" },
     { name: "Tech Stack", href: "#tech", id: "tech" },
     { name: "Success Stories", href: "#case", id: "case" },
-    { name: "Projects", href: "#projects", id: "projects" },
     { name: "FAQs", href: "#faq", id: "faq" }
   ];
 

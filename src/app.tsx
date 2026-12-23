@@ -5,7 +5,6 @@ import { WhyChoose } from "./components/WhyChoose";
 import { Process } from "./components/Process";
 import { TechStack } from "./components/TechStack";
 import { CaseStudies } from "./components/CaseStudies";
-import { Projects } from "./components/Projects";
 
 import { FAQs } from "./components/FAQs";
 import { CTAReady } from "./components/CTAReady";
@@ -25,7 +24,6 @@ export function App() {
         <Process />
         <TechStack />
         <CaseStudies />
-        <Projects />
 
         {/* Spacing Divider */}
         <div className="container"><div className="w-full h-px bg-line my-20"></div></div>
