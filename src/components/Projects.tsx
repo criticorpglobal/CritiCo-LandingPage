@@ -41,8 +41,8 @@ export const projects: Project[] = [
   {
     name: "Expat Money",
     kind: "White-label ordering portal + partner dashboard",
-    url: "https://expact-money.vercel.app",
-    host: "expact-money.vercel.app",
+    url: "https://legalisation.expatmoney.com",
+    host: "legalisation.expatmoney.com",
     desc: "A branded document-ordering portal for Expat Money, run in partnership with Temple Gate Solicitors. People moving abroad order apostilles, embassy attestation, solicitor certification and replacement UK certificates under the Expat Money brand. Orders and payments run through the Prime Apostille platform over a partner API, and Expat Money has its own separate dashboard to follow every order from its channel.",
     features: [
       "Branded order wizard with live pricing, VAT and delivery options",
