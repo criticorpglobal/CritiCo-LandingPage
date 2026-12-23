@@ -19,6 +19,47 @@ const shot = (name: string, alt: string, label: string): Shot => ({ src: `/asset
 
 const projects: Project[] = [
   {
+    name: "Prime Apostille",
+    kind: "WordPress migration + ordering platform",
+    url: "https://primeapostille.co.uk",
+    host: "primeapostille.co.uk",
+    desc: "A UK apostille and document legalisation firm in London. Their WordPress site was broken and hard to keep running, so we moved it to a new stack on Next.js and Supabase. The pages, content, URLs and design stayed the same for customers and for Google. Underneath, everything is new: online ordering, card payments and an admin dashboard for the team.",
+    features: [
+      "Same pages, content and URLs as the old site, with redirects for old links",
+      "Order wizard for apostilles, embassy attestation, solicitor certification and UK documents, with live pricing",
+      "Stripe checkout, with every price checked again on the server before payment",
+      "Admin dashboard to monitor orders and uploaded documents, and to edit prices, embassies and services",
+      "Email login codes and an audit log for the admin team",
+    ],
+    tags: ["NEXT.JS", "SUPABASE", "STRIPE", "SEO"],
+    shots: [
+      shot("primeapostille-home", "Prime Apostille homepage with the UK Apostille Service heading and five service tiles", "Home"),
+      shot("primeapostille-services", "Order page where the customer chooses apostille, embassy, solicitor, translation or UK document service", "Services"),
+      shot("primeapostille-order", "Order wizard with three documents selected and a live fee breakdown in the order summary", "Order"),
+      shot("primeapostille-embassies", "Embassies page listing embassy attestation services with prices and processing times", "Embassies"),
+    ],
+  },
+  {
+    name: "Expat Money",
+    kind: "White-label ordering portal + partner dashboard",
+    url: "https://expact-money.vercel.app",
+    host: "expact-money.vercel.app",
+    desc: "A branded document-ordering portal for Expat Money, run in partnership with Temple Gate Solicitors. People moving abroad order apostilles, embassy attestation, solicitor certification and replacement UK certificates under the Expat Money brand. Orders and payments run through the Prime Apostille platform over a partner API, and Expat Money has its own separate dashboard to follow every order from its channel.",
+    features: [
+      "Branded order wizard with live pricing, VAT and delivery options",
+      "Stripe payments through a server-side partner API, so keys never reach the browser",
+      "Separate partner dashboard that shows only Expat Money's orders",
+      "Order monitoring with status, line items and customer details, behind email login codes",
+    ],
+    tags: ["NEXT.JS", "WHITE-LABEL", "STRIPE", "PARTNER API"],
+    shots: [
+      shot("expatmoney-home", "Expat Money and Temple Gate document order homepage with a Secure Your Documents Abroad heading", "Home"),
+      shot("expatmoney-services", "Choose a service section with apostille, embassy, solicitor and UK document order cards and starting prices", "Services"),
+      shot("expatmoney-order", "Expat Money order wizard with documents selected and a live fee breakdown", "Order"),
+      shot("expatmoney-portal", "Partner portal sign-in for monitoring orders from the Expat Money channel", "Partner login"),
+    ],
+  },
+  {
     name: "Canvas Boards",
     kind: "E-commerce website",
     url: "https://www.canvasboards.lk",
